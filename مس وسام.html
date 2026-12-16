@@ -1,0 +1,381 @@
+مس وسام
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>منصة مس وسام الجوهري - مادة العلوم</title>
+<meta name="description" content="منصة مس وسام الجوهري التعليمية لدراسة مادة العلوم للمرحلة الإعدادية.">
+<link rel="icon" type="image/png" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAAACXBIWXMAAAsTAAALEwEAmpwYAAAAYklEQVR4nO2WQQoAIAgE3f9/epdQ0A4N00k67LKwqNMAwI8kAEgCkAQgCUASgCQASQCSACQBSAL6A+r+gLq/oO4PqPsD6v6Aur+g7g+o+wPq/oC6P6DuD6j7A+r+gLo/4G4B9x4H0bU6w+EAAAAASUVORK5CYII=">
+<style>
+  :root {
+    --primary: #0d9488;
+    --primary-dark: #0f766e;
+    --bg: #f0fdfa;
+    --card: #ffffff;
+    --text: #0f172a;
+    --muted: #64748b;
+    --border: #ccfbf1;
+    --badge-bg: #ccfbf1;
+    --input-bg: #ffffff;
+  }
+  [data-theme="dark"] {
+    --primary: #14b8a6;
+    --primary-dark: #2dd4bf;
+    --bg: #0b1120;
+    --card: #1e293b;
+    --text: #f8fafc;
+    --muted: #94a3b8;
+    --border: #334155;
+    --badge-bg: rgba(20, 184, 166, 0.2);
+    --input-bg: #0f172a;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; font-family: Tahoma, Arial, sans-serif; transition: background-color 0.25s, color 0.25s, border-color 0.25s; }
+  body { background: var(--bg); color: var(--text); min-height: 100vh; display: flex; flex-direction: column; }
+  header { background: var(--card); padding: 14px 24px; display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid var(--border); position: sticky; top: 0; z-index: 50; flex-wrap: wrap; gap: 10px; }
+  .logo { display: flex; align-items: center; gap: 10px; font-size: 19px; font-weight: bold; color: var(--primary-dark); }
+  .logo-icon { background: var(--primary); color: #fff; width: 38px; height: 38px; border-radius: 10px; display: flex; align-items: center; justify-content: center; font-size: 20px; }
+  .nav-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+  .user-badge { display: none; background: var(--badge-bg); color: var(--primary-dark); padding: 6px 12px; border-radius: 20px; font-weight: bold; font-size: 13px; }
+  .tool-select, .theme-btn { background: var(--input-bg); color: var(--text); border: 1.5px solid var(--border); padding: 7px 10px; border-radius: 10px; font-size: 13px; font-weight: bold; cursor: pointer; outline: none; }
+  .theme-btn:hover, .tool-select:hover { border-color: var(--primary); }
+  .btn { background: var(--primary); color: #fff; border: none; padding: 10px 20px; border-radius: 10px; font-size: 14px; font-weight: bold; cursor: pointer; display: inline-flex; align-items: center; gap: 8px; }
+  .btn:hover { opacity: 0.9; transform: translateY(-2px); }
+  .btn-outline { background: transparent; color: var(--primary-dark); border: 2px solid var(--primary); }
+  .btn-outline:hover { background: var(--primary); color: #fff; }
+  .btn-danger { background: #ef4444; }
+  main { flex: 1; max-width: 1000px; width: 100%; margin: 0 auto; padding: 35px 20px; }
+  .hero { text-align: center; background: var(--card); padding: 55px 25px; border-radius: 24px; border: 1px solid var(--border); margin-top: 15px; }
+  .hero-badge { background: var(--badge-bg); color: var(--primary-dark); padding: 6px 16px; border-radius: 20px; font-size: 14px; font-weight: bold; display: inline-block; margin-bottom: 16px; }
+  .hero h1 { font-size: 30px; color: var(--text); margin-bottom: 14px; line-height: 1.4; }
+  .hero h1 span { color: var(--primary); }
+  .hero p { color: var(--muted); font-size: 16px; max-width: 600px; margin: 0 auto 28px; line-height: 1.6; }
+  .section-title { text-align: center; font-size: 25px; margin-bottom: 10px; color: var(--text); }
+  .section-sub { text-align: center; color: var(--muted); margin-bottom: 30px; font-size: 15px; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 20px; }
+  .card { background: var(--card); border-radius: 18px; padding: 28px 20px; text-align: center; border: 2px solid var(--border); cursor: pointer; }
+  .card:hover { border-color: var(--primary); transform: translateY(-4px); }
+  .card-icon { font-size: 40px; margin-bottom: 14px; display: inline-block; }
+  .card h3 { font-size: 20px; margin-bottom: 8px; color: var(--text); }
+  .card p { color: var(--muted); font-size: 14px; }
+  .content-box { display: none; background: var(--card); border-radius: 18px; padding: 24px; margin-top: 24px; border: 1px solid var(--border); }
+  .item-row { display: flex; justify-content: space-between; align-items: center; padding: 14px; border-bottom: 1px solid var(--border); gap: 10px; flex-wrap: wrap; }
+  .item-row:last-child { border-bottom: none; }
+  .modal { display: none; position: fixed; inset: 0; background: rgba(2,6,23,0.7); justify-content: center; align-items: center; z-index: 100; padding: 20px; }
+  .modal-box { background: var(--card); width: 100%; max-width: 420px; border-radius: 20px; padding: 26px; position: relative; border: 1px solid var(--border); }
+  .close-btn { position: absolute; top: 14px; left: 18px; font-size: 24px; cursor: pointer; color: var(--muted); }
+  .form-group { margin-bottom: 15px; }
+  .form-group label { display: block; margin-bottom: 6px; font-weight: bold; font-size: 14px; }
+  .form-group input, .form-group textarea { width: 100%; padding: 11px 14px; border: 1.5px solid var(--border); background: var(--input-bg); color: var(--text); border-radius: 10px; font-size: 15px; outline: none; }
+  .support-btn { position: fixed; bottom: 18px; left: 18px; background: var(--card); color: var(--text); padding: 8px 14px; border-radius: 50px; font-size: 12px; font-weight: bold; display: flex; align-items: center; gap: 6px; cursor: pointer; z-index: 90; border: 1.5px solid var(--primary); }
+  .support-btn:hover { background: var(--primary); color: #fff; }
+  .hidden { display: none !important; }
+  .back-bar { margin-bottom: 20px; display: flex; justify-content: space-between; align-items: center; }
+</style>
+</head>
+<body>
+
+  <header>
+    <div class="logo">
+      <div class="logo-icon">🔬</div>
+      <span data-i18n="brand">مس وسام الجوهري</span>
+    </div>
+    <div class="nav-actions">
+      <select class="tool-select" id="langSelect" onchange="setLanguage(this.value)">
+        <option value="ar">🇸🇦 العربية</option>
+        <option value="en">🇬🇧 English</option>
+        <option value="de">🇩🇪 Deutsch</option>
+      </select>
+      <button class="theme-btn" id="themeBtn" onclick="toggleTheme()" title="تبديل الوضع الليلي والنهاري">🌙</button>
+      <span class="user-badge" id="studentNameBadge"></span>
+      <button class="btn" id="headerLoginBtn" onclick="openModal('loginModal')" data-i18n="loginBtn">🔐 تسجيل الدخول</button>
+      <button class="btn btn-danger hidden" id="logoutBtn" onclick="logout()" data-i18n="logoutBtn">خروج</button>
+    </div>
+  </header>
+
+  <main>
+    <section id="welcomeView" class="hero">
+      <div class="hero-badge" data-i18n="heroBadge">🧪 تبسيط العلوم للمرحلة الإعدادية</div>
+      <h1 data-i18n="heroTitle">مرحباً بكم في منصة <span>وسام الجوهري</span><br>لدراسة مادة العلوم</h1>
+      <p data-i18n="heroDesc">منصتك التعليمية المتكاملة لمتابعة الحصص المسجلة، حل الواجبات التفاعلية، والتواصل المباشر في مجموعات المراجعة.</p>
+      <button class="btn" style="padding: 13px 30px; font-size: 16px;" onclick="openModal('loginModal')" data-i18n="heroStart">
+        🔐 تسجيل الدخول لبدء الدراسة
+      </button>
+    </section>
+
+    <section id="gradesView" class="hidden">
+      <h2 class="section-title" data-i18n="chooseGrade">اختر صفك الدراسي</h2>
+      <p class="section-sub" data-i18n="chooseSub">حدد مرحلتك الدراسية للوصول إلى الحصص والواجبات والمجموعة الخاصة بك</p>
+      <div class="grid">
+        <div class="card" onclick="selectGrade(1)">
+          <span class="card-icon">🧬</span>
+          <h3 data-i18n="g1Title">أولى إعدادي</h3>
+          <p data-i18n="g1Desc">منهج العلوم - الفصل الدراسي الحالي</p>
+        </div>
+        <div class="card" onclick="selectGrade(2)">
+          <span class="card-icon">⚗️</span>
+          <h3 data-i18n="g2Title">ثانية إعدادي</h3>
+          <p data-i18n="g2Desc">منهج العلوم - الفصل الدراسي الحالي</p>
+        </div>
+        <div class="card" onclick="selectGrade(3)">
+          <span class="card-icon">🔭</span>
+          <h3 data-i18n="g3Title">ثالثة إعدادي</h3>
+          <p data-i18n="g3Desc">الشهادة الإعدادية ومراجعات الامتحانات</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="gradeDetailsView" class="hidden">
+      <div class="back-bar">
+        <button class="btn btn-outline" onclick="backToGrades()" data-i18n="backBtn">⬅️ تغيير الصف</button>
+        <h2 id="selectedGradeTitle" style="color: var(--primary-dark);"></h2>
+      </div>
+      <div class="grid">
+        <div class="card" onclick="showTab('lessons')">
+          <span class="card-icon">🎥</span>
+          <h3 data-i18n="tabLessons">الحصص المسجلة</h3>
+          <p data-i18n="tabLessonsDesc">مشاهدة شروحات الدروس بجودة عالية</p>
+        </div>
+        <div class="card" onclick="showTab('homework')">
+          <span class="card-icon">📝</span>
+          <h3 data-i18n="tabHw">الواجبات</h3>
+          <p data-i18n="tabHwDesc">الواجبات الأسبوعية والتدريبات</p>
+        </div>
+        <div class="card" onclick="showTab('group')">
+          <span class="card-icon">💬</span>
+          <h3 data-i18n="tabGroup">المجموعة</h3>
+          <p data-i18n="tabGroupDesc">مجموعة المتابعة والأسئلة مع مس وسام</p>
+        </div>
+      </div>
+      <div id="tabContent" class="content-box"></div>
+    </section>
+  </main>
+
+  <div class="support-btn" onclick="openModal('supportModal')">
+    <span>🎧</span>
+    <span data-i18n="supportBtn">الدعم الفني</span>
+  </div>
+
+  <div class="modal" id="loginModal">
+    <div class="modal-box">
+      <span class="close-btn" onclick="closeModal('loginModal')">&times;</span>
+      <h2 style="text-align: center; margin-bottom: 18px; color: var(--primary-dark);" data-i18n="loginModalTitle">🔐 تسجيل الدخول</h2>
+      <form onsubmit="handleLogin(event)">
+        <div class="form-group">
+          <label data-i18n="lblName">اسم الطالب بالكامل</label>
+          <input type="text" id="studentNameInput" required>
+        </div>
+        <div class="form-group">
+          <label data-i18n="lblCode">رقم الهاتف أو كود الطالب</label>
+          <input type="text" id="studentCodeInput" placeholder="01xxxxxxxxx" required>
+        </div>
+        <button type="submit" class="btn" style="width: 100%; justify-content: center;" data-i18n="submitLogin">دخول للمنصة</button>
+      </form>
+    </div>
+  </div>
+
+  <div class="modal" id="supportModal">
+    <div class="modal-box">
+      <span class="close-btn" onclick="closeModal('supportModal')">&times;</span>
+      <h3 style="margin-bottom: 10px; color: var(--primary-dark);" data-i18n="supTitle">🎧 الدعم الفني للمنصة</h3>
+      <p style="color: var(--muted); font-size: 13px; margin-bottom: 15px;" data-i18n="supDesc">واجهت مشكلة في الدخول أو تشغيل الحصص؟ اكتب رسالتك وسنرد عليك فوراً.</p>
+      <form onsubmit="sendSupport(event)">
+        <div class="form-group">
+          <label data-i18n="supPhone">رقم الواتساب للتواصل</label>
+          <input type="text" placeholder="01xxxxxxxxx" required>
+        </div>
+        <div class="form-group">
+          <label data-i18n="supMsg">تفاصيل المشكلة</label>
+          <textarea rows="3" required></textarea>
+        </div>
+        <button type="submit" class="btn" style="width: 100%; justify-content: center;" data-i18n="supSend">إرسال للدعم الفني</button>
+      </form>
+    </div>
+  </div>
+<script>
+  const TRANSLATIONS = {
+    ar: {
+      brand: "مس وسام الجوهري", loginBtn: "🔐 تسجيل الدخول", logoutBtn: "خروج", welcomeUser: "👋 أهلاً، ",
+      heroBadge: "🧪 تبسيط العلوم للمرحلة الإعدادية",
+      heroTitle: "مرحباً بكم في منصة <span>وسام الجوهري</span><br>لدراسة مادة العلوم",
+      heroDesc: "منصتك التعليمية المتكاملة لمتابعة الحصص المسجلة، حل الواجبات التفاعلية، والتواصل المباشر في مجموعات المراجعة.",
+      heroStart: "🔐 تسجيل الدخول لبدء الدراسة",
+      chooseGrade: "اختر صفك الدراسي", chooseSub: "حدد مرحلتك الدراسية للوصول إلى الحصص والواجبات والمجموعة الخاصة بك",
+      g1Title: "أولى إعدادي", g1Desc: "منهج العلوم - الفصل الدراسي الحالي",
+      g2Title: "ثانية إعدادي", g2Desc: "منهج العلوم - الفصل الدراسي الحالي",
+      g3Title: "ثالثة إعدادي", g3Desc: "الشهادة الإعدادية ومراجعات الامتحانات",
+      gradesNames: { 1: "الصف الأول الإعدادي", 2: "الصف الثاني الإعدادي", 3: "الصف الثالث الإعدادي" },
+      backBtn: "⬅️ تغيير الصف",
+      tabLessons: "الحصص المسجلة", tabLessonsDesc: "مشاهدة شروحات الدروس بجودة عالية",
+      tabHw: "الواجبات", tabHwDesc: "الواجبات الأسبوعية والتدريبات",
+      tabGroup: "المجموعة", tabGroupDesc: "مجموعة المتابعة والأسئلة مع مس وسام",
+      supportBtn: "الدعم الفني", loginModalTitle: "🔐 تسجيل الدخول",
+      lblName: "اسم الطالب بالكامل", lblCode: "رقم الهاتف أو كود الطالب", submitLogin: "دخول للمنصة",
+      supTitle: "🎧 الدعم الفني للمنصة", supDesc: "واجهت مشكلة في الدخول أو تشغيل الحصص؟ اكتب رسالتك وسنرد عليك فوراً.",
+      supPhone: "رقم الواتساب للتواصل", supMsg: "تفاصيل المشكلة", supSend: "إرسال للدعم الفني",
+      watch: "▶️ مشاهدة", solve: "✍️ حل الواجب", join: "📲 الانضمام للمجموعة الآن",
+      l1: "1. الدرس الأول: المادة وخواصها", l2: "2. الدرس الثاني: تركيب المادة الذري",
+      h1: "واجب الحصة الأولى (10 أسئلة اختياري)", h2: "واجب الحصة الثانية (مسائل وتدريبات)",
+      grpText: "انضم إلى المجموعة الرسمية لمتابعة مواعيد الحصص والإجابة عن أسئلتكم مع مس وسام الجوهري."
+    },
+    en: {
+      brand: "Ms. Wessam El-Gohary", loginBtn: "🔐 Login", logoutBtn: "Logout", welcomeUser: "👋 Welcome, ",
+      heroBadge: "🧪 Simplifying Science for Prep Stage",
+      heroTitle: "Welcome to <span>Wessam El-Gohary</span> Platform<br>for Studying Science",
+      heroDesc: "Your complete educational platform to watch recorded lessons, solve interactive homework, and join revision groups.",
+      heroStart: "🔐 Login to Start Learning",
+      chooseGrade: "Choose Your Grade", chooseSub: "Select your academic grade to access your lessons, homework, and group",
+      g1Title: "1st Prep", g1Desc: "Science Curriculum - Current Term",
+      g2Title: "2nd Prep", g2Desc: "Science Curriculum - Current Term",
+      g3Title: "3rd Prep", g3Desc: "Prep Certificate & Exam Revisions",
+      gradesNames: { 1: "1st Preparatory Grade", 2: "2nd Preparatory Grade", 3: "3rd Preparatory Grade" },
+      backBtn: "⬅️ Change Grade",
+      tabLessons: "Recorded Lessons", tabLessonsDesc: "Watch high-quality video explanations",
+      tabHw: "Homework", tabHwDesc: "Weekly assignments and exercises",
+      tabGroup: "Study Group", tabGroupDesc: "Follow-up & Q&A group with Ms. Wessam",
+      supportBtn: "Tech Support", loginModalTitle: "🔐 Student Login",
+      lblName: "Full Student Name", lblCode: "Phone Number or Student ID", submitLogin: "Enter Platform",
+      supTitle: "🎧 Technical Support", supDesc: "Having trouble logging in or watching lessons? Send us a message.",
+      supPhone: "WhatsApp Number", supMsg: "Issue Details", supSend: "Send to Support",
+      watch: "▶️ Watch", solve: "✍️ Solve", join: "📲 Join Group Now",
+      l1: "1. Lesson 1: Matter and Its Characteristics", l2: "2. Lesson 2: Atomic Structure of Matter",
+      h1: "Lesson 1 Homework (10 MCQs)", h2: "Lesson 2 Homework (Exercises)",
+      grpText: "Join the official group to follow lesson schedules and ask questions with Ms. Wessam El-Gohary."
+    },
+    de: {
+      brand: "Frau Wessam El-Gohary", loginBtn: "🔐 Anmelden", logoutBtn: "Abmelden", welcomeUser: "👋 Hallo, ",
+      heroBadge: "🧪 Naturwissenschaften einfach erklärt",
+      heroTitle: "Willkommen auf der Plattform von <span>Wessam El-Gohary</span><br>für Naturwissenschaften",
+      heroDesc: "Ihre Lernplattform für aufgezeichnete Unterrichtsstunden, Hausaufgaben und Lerngruppen.",
+      heroStart: "🔐 Anmelden und Lernen starten",
+      chooseGrade: "Wähle deine Klassenstufe", chooseSub: "Wähle deine Stufe für Unterricht, Hausaufgaben und deine Gruppe",
+      g1Title: "7. Klasse (1. Prep)", g1Desc: "Lehrplan Naturwissenschaften - Aktuelles Halbjahr",
+      g2Title: "8. Klasse (2. Prep)", g2Desc: "Lehrplan Naturwissenschaften - Aktuelles Halbjahr",
+      g3Title: "9. Klasse (3. Prep)", g3Desc: "Abschlussprüfung & Wiederholungen",
+      gradesNames: { 1: "7. Klasse (1. Prep)", 2: "8. Klasse (2. Prep)", 3: "9. Klasse (3. Prep)" },
+      backBtn: "⬅️ Klasse wechseln",
+      tabLessons: "Aufgezeichnete Stunden", tabLessonsDesc: "Video-Erklärungen in hoher Qualität ansehen",
+      tabHw: "Hausaufgaben", tabHwDesc: "Wöchentliche Aufgaben und Übungen",
+      tabGroup: "Lerngruppe", tabGroupDesc: "Fragen & Austausch mit Frau Wessam",
+      supportBtn: "Support", loginModalTitle: "🔐 Schüler-Anmeldung",
+      lblName: "Vollständiger Name", lblCode: "Telefonnummer oder Schüler-ID", submitLogin: "Plattform betreten",
+      supTitle: "🎧 Technischer Support", supDesc: "Probleme beim Anmelden? Schreib uns eine Nachricht.",
+      supPhone: "WhatsApp-Nummer", supMsg: "Beschreibung des Problems", supSend: "An Support senden",
+      watch: "▶️ Ansehen", solve: "✍️ Lösen", join: "📲 Gruppe beitreten",
+      l1: "1. Lektion 1: Materie und ihre Eigenschaften", l2: "2. Lektion 2: Atomarer Aufbau der Materie",
+      h1: "Hausaufgabe Lektion 1 (10 Fragen)", h2: "Hausaufgabe Lektion 2 (Übungen)",
+      grpText: "Tritt der offiziellen Gruppe bei, um Termine zu verfolgen und Fragen an Frau Wessam zu stellen."
+    }
+  };
+  let currentLang = 'ar', currentGradeNum = 1, studentName = '', activeTab = '';
+
+  function setLanguage(lang) {
+    currentLang = lang;
+    const t = TRANSLATIONS[lang];
+    document.documentElement.lang = lang;
+    document.documentElement.dir = lang === 'ar' ? 'rtl' : 'ltr';
+
+    document.querySelectorAll('[data-i18n]').forEach(el => {
+      const key = el.getAttribute('data-i18n');
+      if (t[key]) el.innerHTML = t[key];
+    });
+
+    if (studentName) {
+      document.getElementById('studentNameBadge').textContent = t.welcomeUser + studentName;
+    }
+    if (!document.getElementById('gradeDetailsView').classList.contains('hidden')) {
+      document.getElementById('selectedGradeTitle').textContent = t.gradesNames[currentGradeNum];
+      if (activeTab) showTab(activeTab);
+    }
+  }
+
+  function toggleTheme() {
+    const html = document.documentElement;
+    const btn = document.getElementById('themeBtn');
+    if (html.getAttribute('data-theme') === 'dark') {
+      html.removeAttribute('data-theme');
+      btn.textContent = '🌙';
+    } else {
+      html.setAttribute('data-theme', 'dark');
+      btn.textContent = '☀️';
+    }
+  }
+
+  function openModal(id) {
+    document.getElementById(id).style.display = 'flex';
+  }
+
+  function closeModal(id) {
+    document.getElementById(id).style.display = 'none';
+  }
+
+  function handleLogin(e) {
+    e.preventDefault();
+    studentName = document.getElementById('studentNameInput').value.trim();
+    if (!studentName) return;
+
+    document.getElementById('studentNameBadge').textContent = TRANSLATIONS[currentLang].welcomeUser + studentName;
+    document.getElementById('studentNameBadge').style.display = 'inline-block';
+    document.getElementById('headerLoginBtn').classList.add('hidden');
+    document.getElementById('logoutBtn').classList.remove('hidden');
+
+    document.getElementById('welcomeView').classList.add('hidden');
+    document.getElementById('gradesView').classList.remove('hidden');
+    closeModal('loginModal');
+  }
+
+  function logout() {
+    studentName = '';
+    document.getElementById('studentNameBadge').style.display = 'none';
+    document.getElementById('headerLoginBtn').classList.remove('hidden');
+    document.getElementById('logoutBtn').classList.add('hidden');
+    document.getElementById('gradesView').classList.add('hidden');
+    document.getElementById('gradeDetailsView').classList.add('hidden');
+    document.getElementById('welcomeView').classList.remove('hidden');
+  }
+
+  function selectGrade(num) {
+    currentGradeNum = num;
+    activeTab = '';
+    document.getElementById('selectedGradeTitle').textContent = TRANSLATIONS[currentLang].gradesNames[num];
+    document.getElementById('gradesView').classList.add('hidden');
+    document.getElementById('gradeDetailsView').classList.remove('hidden');
+    document.getElementById('tabContent').style.display = 'none';
+  }
+
+  function backToGrades() {
+    document.getElementById('gradeDetailsView').classList.add('hidden');
+    document.getElementById('gradesView').classList.remove('hidden');
+  }
+
+  function showTab(type) {
+    activeTab = type;
+    const t = TRANSLATIONS[currentLang];
+    const gTitle = t.gradesNames[currentGradeNum];
+    const box = document.getElementById('tabContent');
+    box.style.display = 'block';
+
+    if (type === 'lessons') {
+      box.innerHTML = `<h3 style="margin-bottom:15px; color:var(--primary-dark);">🎥 ${t.tabLessons} - ${gTitle}</h3>` +
+        `<div class="item-row"><span>${t.l1}</span><button class="btn" onclick="alert('Video 1')">${t.watch}</button></div>` +
+        `<div class="item-row"><span>${t.l2}</span><button class="btn" onclick="alert('Video 2')">${t.watch}</button></div>`;
+    } else if (type === 'homework') {
+      box.innerHTML = `<h3 style="margin-bottom:15px; color:var(--primary-dark);">📝 ${t.tabHw} - ${gTitle}</h3>` +
+        `<div class="item-row"><span>${t.h1}</span><button class="btn" onclick="alert('Homework 1')">${t.solve}</button></div>` +
+        `<div class="item-row"><span>${t.h2}</span><button class="btn" onclick="alert('Homework 2')">${t.solve}</button></div>`;
+    } else if (type === 'group') {
+      box.innerHTML = `<h3 style="margin-bottom:15px; color:var(--primary-dark);">💬 ${t.tabGroup} - ${gTitle}</h3>` +
+        `<p style="color:var(--muted); margin-bottom:15px;">${t.grpText}</p>` +
+        `<button class="btn" onclick="alert('Group Link')">${t.join}</button>`;
+    }
+  }
+
+  function sendSupport(e) {
+    e.preventDefault();
+    alert('✅ تم إرسال رسالتك للدعم الفني بنجاح.');
+    closeModal('supportModal');
+    e.target.reset();
+  }
+</script>
+</body>
+</html>
